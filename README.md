@@ -11,11 +11,11 @@ Personal project, not endorsed by NSW Treasury, accuracy not guaranteed etc.
 The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-Benefit Analysis](https://www.nsw.gov.au/departments-and-agencies/nsw-treasury/documents-library/tpg23-08). Costs and benefits are entered by year for a base case and options. The workbook reports:
 
 - present values (NPV, BCR and EAV) relative to the base case
-- results by stage, category, year and stakeholder group
+- results by stage, category, year and stakeholder group (capped at 79 years)
 - sensitivity cases, scenarios and switching values
-- Monte Carlo results for each option (one set of shared draws)
+- Monte Carlo results for each option (capped at 5,000 draws and 10 parameters)
 
-Lines for health outcomes, avoided deaths, carbon, residual value, price escalation and terminal value can be generated from a parameter library.
+Lines for health outcomes, avoided deaths, carbon, residual value, savings against the base case, price escalation and terminal value can be generated from a parameter library.
 
 The sample data is a hypothetical hospital redevelopment (numbers are synthetic).
 
@@ -33,11 +33,15 @@ flowchart LR
         PA[Params<br>Indices]
     end
     subgraph Engine["LAMBDA modules"]
+        DA[Data]
         RI[ReadInputs] --> BU[Build] --> CO[Core]
         CO --> SE[Sensitivity]
         CO --> BR[Breakdown]
         CO --> MC[MC]
         BU --> CH[Checks]
+        CO --> CH
+        DA -.-> BU
+        DA -.-> CO
     end
     subgraph Outputs
         RE[Report]
@@ -58,9 +62,11 @@ flowchart LR
     RE --> VA
 ```
 
-The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values and the pure functions in the other modules takes its values as inputs. The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, parameters are drawn independently.
+The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around.
 
-`Validation` lists checks on the inputs and results (Pass/Warn/Fail) and recalculates the headline results from the `Report`.
+Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula).
+
+`Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`.
 
 `LAMBDA Reference` describes each function, with the detail in `LAMBDA Import`.
 
@@ -72,7 +78,7 @@ Although not required, the Advanced Formula Environment (included in Microsoft's
 
 ## Use
 
-Fill in the input sheets from left to right in the diagram, check that `Validation` shows Pass, then read `Report` and `Extended Report`. `Build Inputs`, `Sensitivity Inputs` and `MC Inputs` are optional. Values are entered as quantity and price by year, in real base-year dollars.
+Fill in the input sheets in the order shown, check that `Validation` shows Pass, then read `Report` and `Extended Report`. `Build Inputs`, `Sensitivity Inputs` and `MC Inputs` are optional. Values are entered as quantity and price by year, in real base-year dollars.
 
 The `Indices` sheet needs CPI, WPI and carbon values extended each year to cover the base year.
 
