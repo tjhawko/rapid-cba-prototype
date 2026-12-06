@@ -11,7 +11,7 @@ The workbook follows TPG23-08, the NSW Government Guide to Cost-Benefit Analysis
 - present values, NPV, BCR and equivalent annual value, relative to the base case
 - results by stage, category, year and stakeholder group
 - sensitivity cases, scenarios and switching values
-- Monte Carlo results for each option, across a single set of shared independent draws
+- Monte Carlo results for each option, from one set of shared draws
 
 Some lines can be generated from a parameter library: health outcomes, avoided deaths, carbon, residual value, price escalation and terminal value.
 
@@ -56,7 +56,7 @@ flowchart LR
     RE --> VA
 ```
 
-The engine is built in native Excel functions, via LAMBDAs stored in the Name Manager. ReadInputs is the only module that refers to the sheets whereas the others are pure functions that take their inputs as arguments. A further module, Data, defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, so a given seed repeats the same draws.
+The engine is built in native Excel functions, via LAMBDAs stored in the Name Manager. ReadInputs is the only module that refers to the sheets (the others are pure functions that take their inputs as arguments). The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, so a given seed repeats the same draws. Parameters are drawn independently.
 
 `Validation` lists checks on the inputs and results, each showing Pass, Warn or Fail. It also recalculates the headline results from the `Report` with ordinary formulas.
 
