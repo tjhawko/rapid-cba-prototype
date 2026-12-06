@@ -1,12 +1,12 @@
 # Rapid CBA Tool v2
 
-An Excel workbook for cost-benefit analysis, adapted from the NSW Treasury Rapid CBA Tool with the addition of Monte Carlo simulation. The calculations are written as named LAMBDA functions.
+An Excel workbook for cost-benefit analysis, adapted from the [NSW Treasury Rapid CBA Tool](https://www.transport.nsw.gov.au/system/files/media/documents/2024/NSW_Treasury_rapid_cba_tool_user_guide.pdf) with the addition of Monte Carlo simulation. The calculations are written as named LAMBDA functions.
 
 Personal project. Not endorsed by NSW Treasury. Accuracy is not guaranteed.
 
 ## Contents
 
-The workbook follows TPG23-08, the NSW Government Guide to Cost-Benefit Analysis. Costs and benefits are entered by year for a base case and options. The workbook reports:
+The workbook follows [TPG23-08, the NSW Government Guide to Cost-Benefit Analysis](https://www.nsw.gov.au/departments-and-agencies/nsw-treasury/documents-library/tpg23-08). Costs and benefits are entered by year for a base case and options. The workbook reports:
 
 - present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group
