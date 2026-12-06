@@ -11,7 +11,7 @@ The workbook follows TPG23-08, the NSW Government Guide to Cost-Benefit Analysis
 - present values, NPV, BCR and equivalent annual value, relative to the base case
 - results by stage, category, year and stakeholder group
 - sensitivity cases, scenarios and switching values
-- Monte Carlo results for a selected option
+- Monte Carlo results for each option, drawn independently
 
 Some lines can be generated from a parameter library: health outcomes, avoided deaths, carbon, residual value, price escalation and terminal value.
 
@@ -71,12 +71,6 @@ Microsoft 365 Excel build 16.0.20729.20000 or later, with the ENTITY function an
 Fill in the input sheets from left to right in the diagram, check that `Validation` shows Pass, then read `Report` and `Extended Report`. `Build Inputs`, `Sensitivity Inputs` and `MC Inputs` are optional. Values are entered as quantity and price by year, in real base-year dollars.
 
 The `Indices` sheet needs CPI, WPI and carbon values extended each year to cover the base year.
-
-## Limitations
-
-- Monte Carlo parameters are drawn independently.
-- Monte Carlo runs on a single option at a time.
-- Tested on the Excel build above only.
 
 ## Licence
 
