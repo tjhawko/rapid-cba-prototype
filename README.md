@@ -1,6 +1,6 @@
 # Rapid CBA Tool v2
 
-An Excel workbook for cost-benefit analysis, adapted from the NSW Treasury Rapid CBA Tool. The calculations are written as named LAMBDA functions. It adds Monte Carlo simulation to the original.
+An Excel workbook for cost-benefit analysis, adapted from the NSW Treasury Rapid CBA Tool with the addition of Monte Carlo simulation. The calculations are written as named LAMBDA functions.
 
 Personal project. Not endorsed by NSW Treasury. Accuracy is not guaranteed.
 
@@ -8,14 +8,14 @@ Personal project. Not endorsed by NSW Treasury. Accuracy is not guaranteed.
 
 The workbook follows TPG23-08, the NSW Government Guide to Cost-Benefit Analysis. Costs and benefits are entered by year for a base case and options. The workbook reports:
 
-- present values, NPV, BCR and equivalent annual value, relative to the base case
+- present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group
 - sensitivity cases, scenarios and switching values
-- Monte Carlo results for each option, from one set of shared draws
+- Monte Carlo results for each option (one set of shared draws)
 
-Some lines can be generated from a parameter library: health outcomes, avoided deaths, carbon, residual value, price escalation and terminal value.
+Lines for health outcomes, avoided deaths, carbon, residual value, price escalation and terminal value can be generated from a parameter library.
 
-The sample data is a hospital redevelopment.
+The sample data is a hypothetical hospital redevelopment (numbers are synthetic).
 
 ## Structure
 
@@ -56,7 +56,7 @@ flowchart LR
     RE --> VA
 ```
 
-The engine is built in native Excel functions, via LAMBDAs stored in the Name Manager. ReadInputs is the only module that refers to the sheets (the others are pure functions that take their inputs as arguments). The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, so a given seed repeats the same draws. Parameters are drawn independently.
+The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values and the pure functions in the other modules takes its values as inputs. The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, parameters are drawn independently.
 
 `Validation` lists checks on the inputs and results, each showing Pass, Warn or Fail. It also recalculates the headline results from the `Report` with ordinary formulas.
 
@@ -64,7 +64,7 @@ The engine is built in native Excel functions, via LAMBDAs stored in the Name Ma
 
 ## Requirements
 
-Microsoft 365 Excel build 16.0.20729.20000 or later, with the ENTITY function and dot notation. As at 6 December 2026 this is on the Insiders Beta Channel only.
+Microsoft 365 Excel build 16.0.20729.20000 or later (requires the ENTITY function and dot notation). As at 6 December 2026 this is on the Insiders Beta Channel only.
 
 ## Use
 
