@@ -68,6 +68,8 @@ The engine is built in native Excel functions (via LAMBDAs stored in the Name Ma
 
 Microsoft 365 Excel build 16.0.20729.20000 or later (requires the ENTITY function and dot notation). As at 6 December 2026 this is on the Insiders Beta Channel only.
 
+Although not required, the Advanced Formula Environment (included in Microsoft's [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) provides a more pleasant UI than the Name Manager for reading and editing LAMBDAs.
+
 ## Use
 
 Fill in the input sheets from left to right in the diagram, check that `Validation` shows Pass, then read `Report` and `Extended Report`. `Build Inputs`, `Sensitivity Inputs` and `MC Inputs` are optional. Values are entered as quantity and price by year, in real base-year dollars.
