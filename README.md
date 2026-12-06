@@ -68,7 +68,7 @@ The engine is built in native Excel functions (via LAMBDAs stored in the Name Ma
 
 Microsoft 365 Excel build 16.0.20729.20000 or later (requires the ENTITY function and dot notation). As at 6 December 2026 this is on the Insiders Beta Channel only.
 
-Although not required, the Advanced Formula Environment (included in Microsoft's [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) is recommended for anyone who wants to read or edit the LAMBDAs directly. It provides a much more pleasant UI than the built-in Name Manager.
+Although not required, the Advanced Formula Environment (included in Microsoft's free [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) is recommended for anyone who wants to read or edit the LAMBDAs directly. It provides a much more pleasant UI than the built-in Name Manager.
 
 ## Use
 
