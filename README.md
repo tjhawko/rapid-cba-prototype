@@ -58,9 +58,9 @@ flowchart LR
 
 The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values and the pure functions in the other modules takes its values as inputs. The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, parameters are drawn independently.
 
-`Validation` lists checks on the inputs and results, each showing Pass, Warn or Fail. It also recalculates the headline results from the `Report` with ordinary formulas.
+`Validation` lists checks on the inputs and results (Pass/Warn/Fail) and recalculates the headline results from the `Report`.
 
-`LAMBDA Reference` describes each function and `LAMBDA Import` holds the source.
+`LAMBDA Reference` describes each function, with the detail in `LAMBDA Import`.
 
 ## Requirements
 
