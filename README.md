@@ -1,4 +1,4 @@
-# Rapid CBA Tool v2
+# Prototype Rapid CBA Tool v2
 
 An Excel workbook for cost-benefit analysis, adapted from the [NSW Treasury Rapid CBA Tool](https://www.transport.nsw.gov.au/system/files/media/documents/2024/NSW_Treasury_rapid_cba_tool_user_guide.pdf) with the addition of Monte Carlo simulation. The calculations are written as named LAMBDA functions.
 
