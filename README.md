@@ -8,7 +8,7 @@ Personal project, not endorsed by NSW Treasury, accuracy not guaranteed etc.
 
 ## Contents
 
-The workbook follows [TPG23-08, the NSW Government Guide to Cost-Benefit Analysis](https://www.nsw.gov.au/departments-and-agencies/nsw-treasury/documents-library/tpg23-08). Costs and benefits are entered by year for a base case and options. The workbook reports:
+The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-Benefit Analysis](https://www.nsw.gov.au/departments-and-agencies/nsw-treasury/documents-library/tpg23-08). Costs and benefits are entered by year for a base case and options. The workbook reports:
 
 - present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group
