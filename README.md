@@ -11,7 +11,7 @@ The workbook follows TPG23-08, the NSW Government Guide to Cost-Benefit Analysis
 - present values, NPV, BCR and equivalent annual value, relative to the base case
 - results by stage, category, year and stakeholder group
 - sensitivity cases, scenarios and switching values
-- Monte Carlo results for each option, shared across a single set of independent draws
+- Monte Carlo results for each option, across a single set of shared independent draws
 
 Some lines can be generated from a parameter library: health outcomes, avoided deaths, carbon, residual value, price escalation and terminal value.
 
