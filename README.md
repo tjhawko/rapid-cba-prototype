@@ -2,7 +2,7 @@
 
 An Excel workbook for cost-benefit analysis, adapted from the [NSW Treasury Rapid CBA Tool](https://www.transport.nsw.gov.au/system/files/media/documents/2024/NSW_Treasury_rapid_cba_tool_user_guide.pdf). Adds Monte Carlo simulation, more flexible sensitivity and scenario analysis, reusable parameter-driven calculations and automated validation and regression tests.
 
-The goal was to see how Excel's newer functional programming features might be used to construct a realistic analytical model. Inputs are converted to structured records, then passed through a LAMBDA-based engine for calculation and analysis. No VBA or other tools are needed to run the workbook, although right now it does require a bleeding-edge version of Excel (see below).
+The goal was to see how Excel's newer functional programming features might be used to build a more powerful version of a realistic analytical model. In the revised model inputs are converted to structured records, then passed through a LAMBDA-based engine for calculation and analysis. No VBA or other tools are needed to run the workbook, although right now it does require a bleeding-edge version of Excel (see below).
 
 Personal project, not endorsed by NSW Treasury, accuracy not guaranteed etc.
 
