@@ -75,7 +75,7 @@ The workbook defaults to a practical sample of 5,000 draws (the assumption is th
 
 Microsoft 365 Excel build 16.0.20729.20000 or later (requires the ENTITY function and dot notation). As at 6 December 2026 this is on the Insiders Beta Channel only.
 
-Although not required, the Advanced Formula Environment (included in Microsoft's free [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) is the recommended UI for managing the LAMBDAs (it a a lot more pleasant than the built-in Name Manager).
+Although not required, the Advanced Formula Environment (included in Microsoft's free [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) is the recommended UI for managing the LAMBDAs (it is a lot more pleasant than the built-in Name Manager).
 
 ## Use
 
