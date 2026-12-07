@@ -15,7 +15,7 @@ The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-B
 - present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group (capped at 79 years)
 - sensitivity cases (including delays), scenarios and switching values
-- Monte Carlo results for each option (capped at 100,000 draws and 20 parameters)
+- Monte Carlo results for each option (currently capped at 100,000 draws and 20 parameters)
 
 Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. An option (or part of one) can be delayed by a number of years. During a delay the base case's matching lines stand in for the delayed lines. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability).
 
