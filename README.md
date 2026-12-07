@@ -3,7 +3,6 @@
 An Excel workbook for cost-benefit analysis, adapted from the [NSW Treasury Rapid CBA Tool](https://www.transport.nsw.gov.au/system/files/media/documents/2024/NSW_Treasury_rapid_cba_tool_user_guide.pdf) with the addition of Monte Carlo simulation.
 
 The goal was to see if I could close a few gaps in the existing Rapid CBA Tool using the various functional programming features that Microsoft have added to Excel in recent years (LAMBDAs, nested arrays, structs). No VBA or other tools are needed to run the workbook, although right now it does require a bleeding-edge version of Excel (see below).
-
 Personal project, not endorsed by NSW Treasury, accuracy not guaranteed etc.
 
 ## Contents
@@ -12,15 +11,15 @@ The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-B
 
 - present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group (capped at 79 years)
-- sensitivity cases, scenarios and switching values
-- Monte Carlo results for each option (capped at 5,000 draws and 10 parameters)
+- sensitivity cases (including delays), scenarios and switching values
+- Monte Carlo results for each option (capped at 50,000 draws and 20 parameters)
+
+Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability). An option, or part of one, can be delayed by a number of years, either fixed in a sensitivity case or drawn in the Monte Carlo. During a delay the base case's matching lines stand in for the delayed lines.
 
 Lines for health outcomes, avoided deaths, carbon, residual value, savings against the base case, price escalation and terminal value can be generated from a parameter library.
-
 The sample data is a hypothetical hospital redevelopment (numbers are synthetic).
 
 ## Structure
-
 ```mermaid
 flowchart LR
     subgraph Inputs
@@ -38,6 +37,7 @@ flowchart LR
         CO --> SE[Sensitivity]
         CO --> BR[Breakdown]
         CO --> MC[MC]
+        MC --> SE
         BU --> CH[Checks]
         CO --> CH
         DA -.-> BU
@@ -61,12 +61,11 @@ flowchart LR
     CH --> VA
     RE --> VA
 ```
-
 The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around.
 
-Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula). The draw cap of 5,000 is practical (sampling error is small enough at that level given the uncertainty being modelled) - computationally the workbook is pretty efficient and additional draws scale roughly linearly.
+Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula). The default of 5,000 draws is practical (sampling error is small enough at that level given the uncertainty being modelled) - computationally the workbook is pretty efficient and additional draws scale roughly linearly up to the 50,000 limit.
 
-`Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`.
+`Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
 `LAMBDA Reference` describes each function, with the detail in `LAMBDA Import`.
 
@@ -74,7 +73,7 @@ Monte Carlo draws come from a seeded generator, where a single draw is shared by
 
 Microsoft 365 Excel build 16.0.20729.20000 or later (requires the ENTITY function and dot notation). As at 6 December 2026 this is on the Insiders Beta Channel only.
 
-Although not required, the Advanced Formula Environment (included in Microsoft's free [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) is recommended for anyone who wants to read or edit the LAMBDAs directly. It provides a much more pleasant UI than the built-in Name Manager.
+Although not required, the Advanced Formula Environment (included in Microsoft's free [Excel Labs](https://marketplace.microsoft.com/en-us/product/wa200003696) add-in) is the recommended UI for managing the LAMBDAs (it a a lot more pleasant than the built-in Name Manager).
 
 ## Use
 
