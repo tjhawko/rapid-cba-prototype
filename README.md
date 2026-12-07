@@ -69,7 +69,7 @@ The engine is built in native Excel functions (via LAMBDAs stored in the Name Ma
 
 Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula).
 
-The default of 5,000 draws should suitably minimise sampling error for most projects - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The only reason for the 50K ceiling is to ensure the model can fit all its results on one sheet (50K max draws x 20 max params = 1m permutations).
+The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The only reason for the 50K ceiling is to ensure the model can fit all its results on one sheet (50K max draws x 20 max params = 1m permutations).
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
