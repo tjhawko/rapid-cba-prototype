@@ -63,7 +63,9 @@ flowchart LR
     CH --> VA
     RE --> VA
 ```
-The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula).
+The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around.
+
+Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula).
 
 The workbook defaults to a practical sample of 5,000 draws (the assumption is that sampling error will be small enough for most projects at that level) - but the workbook is pretty efficient, increases should scale computation time fairly linearly. The 50K limit is set to allows a max of 1m permutations with all 20 parameters (which ensures draws can publish to a single sheet).
 
