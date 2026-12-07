@@ -84,7 +84,7 @@ flowchart LR
     PV --> RC[Rank-correlation<br>shares by parameter]
 ```
 
-The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The current 100K max is somewhat arbitrarily set - there is a lot of headroom to go higher. The theoretical max is 1,048,571 draws (once you hit the sheet row limit the draw array can't spill any further).
+The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The current 100K max is somewhat arbitrarily set - there is a lot of headroom to go higher. The theoretical max is 1,048,571 draws (as the array with the draws cannot spill beyond the sheet row limit).
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
