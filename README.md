@@ -18,6 +18,7 @@ The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-B
 Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability). An option, or part of one, can be delayed by a number of years, either fixed in a sensitivity case or drawn in the Monte Carlo. During a delay the base case's matching lines stand in for the delayed lines.
 
 Lines for health outcomes, avoided deaths, carbon, residual value, savings against the base case, price escalation and terminal value can be generated from a parameter library.
+
 The sample data is a hypothetical hospital redevelopment (numbers are synthetic).
 
 ## Structure
