@@ -1,8 +1,8 @@
 # Prototype Rapid CBA Tool v2
 
-An Excel workbook for cost-benefit analysis, adapted from the [NSW Treasury Rapid CBA Tool](https://www.transport.nsw.gov.au/system/files/media/documents/2024/NSW_Treasury_rapid_cba_tool_user_guide.pdf) with the addition of Monte Carlo simulation.
+An Excel workbook for cost-benefit analysis, adapted from the [NSW Treasury Rapid CBA Tool](https://www.transport.nsw.gov.au/system/files/media/documents/2024/NSW_Treasury_rapid_cba_tool_user_guide.pdf). Adds Monte Carlo simulation, more flexible sensitivity and scenario analysis, reusable parameter-driven calculations and automated validation and regression tests.
 
-The goal was to see if I could close a few gaps in the existing Rapid CBA Tool using the various functional programming features that Microsoft have added to Excel in recent years (LAMBDAs, nested arrays, structs). No VBA or other tools are needed to run the workbook, although right now it does require a bleeding-edge version of Excel (see below).
+The goal was to see how Excel's newer functional programming features might be used to construct a realistic analytical model. No VBA or other tools are needed to run the workbook, although right now it does require a bleeding-edge version of Excel (see below).
 
 Personal project, not endorsed by NSW Treasury, accuracy not guaranteed etc.
 
