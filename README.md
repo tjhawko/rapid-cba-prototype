@@ -15,7 +15,7 @@ The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-B
 - sensitivity cases (including delays), scenarios and switching values
 - Monte Carlo results for each option (capped at 50,000 draws and 20 parameters)
 
-Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability). An option, or part of one, can be delayed by a number of years, either fixed in a sensitivity case or drawn in the Monte Carlo. During a delay the base case's matching lines stand in for the delayed lines.
+Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability). An option (or part of one) can be delayed by a number of years. During a delay the base case's matching lines stand in for the delayed lines.
 
 Lines for health outcomes, avoided deaths, carbon, residual value, savings against the base case, price escalation and terminal value can be generated from a parameter library.
 
@@ -63,9 +63,9 @@ flowchart LR
     CH --> VA
     RE --> VA
 ```
-The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around.
+The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around. Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula).
 
-Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula). The workbook defaults to a practical sample of 5,000 draws (the assumption is that sampling error will be small enough for most projects at that level) - but the workbook is pretty efficient, increases should scale computation time fairly linearly. The 50K limit is set to allows a max of 1m permutations with all 20 parameters (which ensures draws can publish to a single sheet).
+The workbook defaults to a practical sample of 5,000 draws (the assumption is that sampling error will be small enough for most projects at that level) - but the workbook is pretty efficient, increases should scale computation time fairly linearly. The 50K limit is set to allows a max of 1m permutations with all 20 parameters (which ensures draws can publish to a single sheet).
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
