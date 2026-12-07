@@ -65,7 +65,7 @@ flowchart LR
 ```
 The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around.
 
-Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula). The workbook defaults to a practical sample of 5,000 draws (the assumption is that sampling error will be small enough for most projects at that level) - but the workbook is pretty efficient, if you do want to push towards the 50,000 max the computation time should scale fairly linearly. It could go further, but limiting max draws x max parameters to 1m results ensures that draw results can publish to a single sheet.
+Monte Carlo draws come from a seeded generator, where a single draw is shared by all options. Parameters are independent by default, an optional correlation matrix is provided (Gaussian copula). The workbook defaults to a practical sample of 5,000 draws (the assumption is that sampling error will be small enough for most projects at that level) - but the workbook is pretty efficient, increases should scale computation time fairly linearly. The 50K limit is set to allows a max of 1m permutations with all 20 parameters (which ensures draws can publish to a single sheet).
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
