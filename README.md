@@ -84,7 +84,7 @@ flowchart LR
     PV --> RC[Rank-correlation<br>shares by parameter]
 ```
 
-The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The only real reason for the 50K ceiling is to ensure the model can return all its results to a single sheet for analysis (50K max draws x 20 max params = 1m permutations).
+The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The only real reason for the 50K ceiling is to ensure the model can return all its results to a single sheet for analysis (50K max draws x 20 max params = 1m rows).
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
