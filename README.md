@@ -15,7 +15,7 @@ The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-B
 - present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group (capped at 79 years)
 - sensitivity cases (including delays), scenarios and switching values
-- Monte Carlo results for each option (capped at 50,000 draws and 20 parameters)
+- Monte Carlo results for each option (capped at 100,000 draws and 20 parameters)
 
 Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. An option (or part of one) can be delayed by a number of years. During a delay the base case's matching lines stand in for the delayed lines. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability).
 
@@ -84,7 +84,7 @@ flowchart LR
     PV --> RC[Rank-correlation<br>shares by parameter]
 ```
 
-The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The only real reason for the 50K ceiling is to ensure the random number generator can return all results to a single column (50K max draws x 20 max params = 1m rows).
+The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The current 100K max is somewhat arbitrarily set - there is a lot of headroom to go higher.
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
