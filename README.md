@@ -15,7 +15,7 @@ The workbook is designed to follow [TPG23-08, the NSW Government Guide to Cost-B
 - present values (NPV, BCR and EAV) relative to the base case
 - results by stage, category, year and stakeholder group (capped at 79 years)
 - sensitivity cases (including delays), scenarios and switching values
-- Monte Carlo results for each option (currently capped at 100,000 draws and 20 parameters)
+- Monte Carlo results for each option (up to ~1m draws and 20 parameters)
 
 Sensitivity cases and Monte Carlo parameters can be limited to a category, an option or a range of years. An option (or part of one) can be delayed by a number of years. During a delay the base case's matching lines stand in for the delayed lines. Monte Carlo parameters can also be one-off events (a multiplier that applies with a set probability).
 
@@ -36,7 +36,7 @@ flowchart LR
         PA[Params<br>Indices]
     end
     subgraph Engine["LAMBDA modules"]
-        DA[Data]
+        DA[Data<br>records used by every module]
         RI[ReadInputs] --> BU[Build] --> CO[Core]
         CO --> SE[Sensitivity]
         CO --> BR[Breakdown]
@@ -44,10 +44,10 @@ flowchart LR
         MC --> SE
         BU --> CH[Checks]
         CO --> CH
-        DA -.-> BU
-        DA -.-> CO
+        BR --> CH
     end
     subgraph Outputs
+        LI[Lines]
         RE[Report]
         ER[Extended Report]
         VA[Validation]
@@ -57,6 +57,8 @@ flowchart LR
     BI --> RI
     SM --> RI
     PA --> RI
+    BU --> LI
+    CO --> LI
     CO --> RE
     SE --> RE
     BR --> RE
@@ -64,6 +66,7 @@ flowchart LR
     BR --> ER
     CH --> VA
     RE --> VA
+    LI --> VA
 ```
 The engine is built in native Excel functions (via LAMBDAs stored in the Name Manager). ReadInputs references sheet values, and the pure functions in the other modules take its values as inputs. The Data module defines the line records the other modules pass around.
 
@@ -71,7 +74,7 @@ Monte Carlo draws come from a seeded generator, where a single draw is shared by
 
 ```mermaid
 flowchart LR
-    SD[Seed] --> UN["Uniforms<br>L'Ecuyer LCG via SCAN"]
+    SD[Seed] --> UN["Uniforms<br>L'Ecuyer combined LCG via SCAN"]
     UN --> CP[Gaussian copula<br>Cholesky, optional]
     CP --> IQ[Inverse CDF<br>per parameter]
     IQ --> MU[Line multipliers]
@@ -82,9 +85,10 @@ flowchart LR
     DL --> PV
     PV --> SU[Mean and percentiles]
     PV --> RC[Rank-correlation<br>shares by parameter]
+    CP --> RC
 ```
 
-The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. The current 100K max is somewhat arbitrarily set - there is a lot of headroom to go higher. The theoretical max is 1,048,571 draws (as the array with the draws cannot spill beyond the sheet row limit).
+The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. Input validation currently restricts to 100k but this is arbitrary. The theoretical max is 1,048,571 draws (as the array with the draws cannot spill beyond the sheet row limit), and a million draws runs comfortably in ~4 mins on about 5MB of free RAM.
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
