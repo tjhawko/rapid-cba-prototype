@@ -88,7 +88,7 @@ flowchart LR
     CP --> RC
 ```
 
-The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. Input validation currently restricts to 100k but this is arbitrary. The theoretical max is 1,048,571 draws (as the array with the draws cannot spill beyond the sheet row limit), and a million draws runs comfortably in ~4 mins on about 5MB of free RAM.
+The default of 5,000 draws should suitably minimise sampling error for many uses - but if you want to increase it, the model is pretty efficient and computation time should scale fairly linearly. Input validation currently restricts to 100k but this is arbitrary. The theoretical max is 1,048,571 draws (as the array with the draws cannot spill beyond the sheet row limit), and a million draws runs comfortably in ~4 mins on about 5GB of free RAM.
 
 `Validation` lists checks on the inputs and results (Pass/Warn/Fail), and recalculates the headline results to compare them to the `Report`. `Golden` runs the engine on a small fixed model and compares the results with known values, including the Monte Carlo, filter and delay paths.
 
